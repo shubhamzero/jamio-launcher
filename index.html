@@ -26,6 +26,7 @@ p{color:#8fb3c4;margin:0}
 <a id="go" href="https://claude.ai/artifact/3wkucJEhXDw5XxqbrByTmn">Open Jamio</a>
 </main>
 <script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 // Jamio lives on Claude's site, which only shows it there, so this page opens it.
 var url = document.getElementById('go').href;
 setTimeout(function () { location.replace(url); }, 350);
