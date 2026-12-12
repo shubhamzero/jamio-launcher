@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jamio</title>
+<meta name="theme-color" content="#071722">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Jamio">
+<style>
+html,body{margin:0;height:100%;background:#000;color:#eaf6ff;font:16px/1.5 system-ui,sans-serif}
+body{display:grid;place-items:center;text-align:center}
+img{width:132px;height:132px;border-radius:28px;box-shadow:0 0 40px rgba(79,227,255,.25)}
+h1{font-size:26px;margin:18px 0 6px;letter-spacing:.04em}
+a{display:inline-block;margin-top:14px;padding:12px 26px;border-radius:999px;background:#ffb04a;color:#111;text-decoration:none;font-weight:700}
+p{color:#8fb3c4;margin:0}
+</style>
+</head>
+<body>
+<main>
+<img src="icon-512.png" alt="">
+<h1>Jamio</h1>
+<p id="msg">Opening…</p>
+<a id="go" href="https://claude.ai/artifact/3wkucJEhXDw5XxqbrByTmn">Open Jamio</a>
+</main>
+<script>
+// Jamio lives on Claude's site, which only shows it there, so this page opens it.
+var url = document.getElementById('go').href;
+setTimeout(function () { location.replace(url); }, 350);
+setTimeout(function () { document.getElementById('msg').textContent = 'Tap below if Jamio did not open.'; }, 2500);
+</script>
+</body>
+</html>
