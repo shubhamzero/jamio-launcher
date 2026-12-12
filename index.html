@@ -28,9 +28,14 @@ p{color:#8fb3c4;margin:0}
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 // Jamio lives on Claude's site, which only shows it there, so this page opens it.
-var url = document.getElementById('go').href;
-setTimeout(function () { location.replace(url); }, 350);
-setTimeout(function () { document.getElementById('msg').textContent = 'Tap below if Jamio did not open.'; }, 2500);
+var url = document.getElementById('go').href, msg = document.getElementById('msg');
+var asApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (asApp) {
+  setTimeout(function () { location.replace(url); }, 350);
+  setTimeout(function () { msg.textContent = 'Tap below if Jamio did not open.'; }, 2500);
+} else {
+  msg.textContent = 'To add Jamio as an app: Chrome menu, then Install app.';
+}
 </script>
 </body>
 </html>
