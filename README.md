@@ -1,3 +1,3 @@
-# Jamio Talk launcher
+# JAMIO Talks launcher
 
-A home-screen launcher with the Jamio Talk icon. It opens Jamio Talk on Claude, where it runs. Jamio Talk is the chat and voice companion to the JAMIO app.
+A home-screen launcher with the JAMIO Talks icon. It opens JAMIO Talks on Claude, where it runs. JAMIO Talks is the chat and voice companion to the JAMIO app.
