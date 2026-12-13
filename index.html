@@ -6,33 +6,44 @@
 <title>Jamio</title>
 <meta name="theme-color" content="#071722">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-title" content="Jamio">
 <style>
-html,body{margin:0;height:100%;background:#000;color:#eaf6ff;font:16px/1.5 system-ui,sans-serif}
-body{display:grid;place-items:center;text-align:center}
-img{width:132px;height:132px;border-radius:28px;box-shadow:0 0 40px rgba(79,227,255,.25)}
-h1{font-size:26px;margin:18px 0 6px;letter-spacing:.04em}
-a{display:inline-block;margin-top:14px;padding:12px 26px;border-radius:999px;background:#ffb04a;color:#111;text-decoration:none;font-weight:700}
-p{color:#8fb3c4;margin:0}
+html,body{margin:0;height:100%}
+body{min-height:100dvh;color:#eaf6ff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(120% 70% at 50% 38%,#0f3a55 0%,#082236 38%,#040c14 100%) fixed;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom);box-sizing:border-box}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(110,235,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(110,235,255,.07) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(70% 55% at 50% 40%,#000 0%,transparent 75%)}
+.mark{position:relative;width:min(46vw,220px);aspect-ratio:1}
+.mark img{width:100%;height:100%;border-radius:23%;box-shadow:0 18px 60px rgba(0,0,0,.55),0 0 70px rgba(79,227,255,.22);animation:rise .6s ease-out both}
+.mark::after{content:"";position:absolute;inset:-14%;border-radius:50%;border:2px solid rgba(110,235,255,.35);
+  border-top-color:#6eebff;animation:spin 1.4s linear infinite}
+h1{font-size:clamp(30px,8vw,40px);font-weight:700;letter-spacing:.18em;margin:clamp(28px,6vh,48px) 0 6px;padding-left:.18em}
+p{color:#8fb3c4;margin:0;font-size:15px;min-height:1.5em}
+a{display:inline-block;margin-top:26px;padding:13px 30px;border-radius:999px;background:#ffb04a;color:#111;text-decoration:none;font-weight:700}
+.app a{visibility:hidden}.app.slow a{visibility:visible}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<main>
-<img src="icon-512.png" alt="">
-<h1>Jamio</h1>
+<div class="mark"><img src="icon-512.png?v=2" alt=""></div>
+<h1>JAMIO</h1>
 <p id="msg">Opening…</p>
 <a id="go" href="https://claude.ai/artifact/3wkucJEhXDw5XxqbrByTmn">Open Jamio</a>
-</main>
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 // Jamio lives on Claude's site, which only shows it there, so this page opens it.
 var url = document.getElementById('go').href, msg = document.getElementById('msg');
 var asApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 if (asApp) {
+  document.body.className = 'app';
   setTimeout(function () { location.replace(url); }, 350);
-  setTimeout(function () { msg.textContent = 'Tap below if Jamio did not open.'; }, 2500);
+  setTimeout(function () { document.body.className = 'app slow'; msg.textContent = 'Tap below if Jamio did not open.'; }, 2500);
 } else {
   msg.textContent = 'To add Jamio as an app: Chrome menu, then Install app.';
 }
