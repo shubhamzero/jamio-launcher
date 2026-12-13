@@ -1,7 +1,7 @@
 {
-  "name": "Jamio",
-  "short_name": "Jamio",
-  "description": "Opens Jamio, Shubham's assistant.",
+  "name": "Jamio Talk",
+  "short_name": "Jamio Talk",
+  "description": "Opens Jamio Talk, Shubham's chat and voice assistant.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
